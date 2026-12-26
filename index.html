@@ -179,49 +179,49 @@
 <script>
 Kit.voxel({
   title: 'Cat Sitting in Cubes', by: 'Bean',
-  note: 'A cat sitting upright, seen from the side. Weight down through the back legs.',
-  palette: { f:'#d9a05b', d:'#a8723a', l:'#ecc283', k:'#2a2622', p:'#e8a0a0', b:'#8a8f98', w:'#f4efe4' },
+  note: 'v2: a cat sitting up on a windowsill, on a tin tray. The weight is low, in the belly and haunches.',
+  palette: { f:'#d9a05b', d:'#a8723a', l:'#ecc283', k:'#2a2622', p:'#e8a0a0', b:'#8a8f98', w:'#f4efe4', s:'#c9b99a', t:'#b8bcc4' },
   mm: 2, spin: true, yaw: 0.6, pitch: 0.4,
   build(m) {
-    // base plate
-    m.box(-9, 0, -12, 18, 2, 26, 'b');
-    // body: leans up and back, y from 2
-    m.ellipsoid(0, 12, -3, 6, 10, 7, 'f');
-    // belly, full, pushing forward low down
-    m.ellipsoid(0, 9, 1, 5.5, 7, 6, 'l');
-    // haunch (back leg), sits on the plate
-    m.ellipsoid(0, 7, -5, 7, 5.5, 7.5, 'f');
-    m.box(-7, 2, -3, 3, 2, 9, 'd');
-    m.box(4, 2, -3, 3, 2, 9, 'd');
-    // front legs, straight down
-    m.box(-5, 2, 5, 3, 12, 3, 'f');
-    m.box(2, 2, 5, 3, 12, 3, 'f');
-    // front paws
-    m.box(-5, 2, 5, 3, 2, 5, 'l');
-    m.box(2, 2, 5, 3, 2, 5, 'l');
-    // chest and short neck
-    m.ellipsoid(0, 17, 3, 5, 5, 4, 'w');
-    m.box(-4, 18, 0, 8, 5, 6, 'f');
-    // head
-    m.ellipsoid(0, 26, 4, 6.5, 5.5, 6, 'f');
-    // ears
-    m.cone(-4, 29, 2, 2.5, 5, 'f');
-    m.cone(4, 29, 2, 2.5, 5, 'f');
-    m.set(-4, 30, 4, 'p'); m.set(4, 30, 4, 'p');
-    // muzzle, eyes, nose
-    m.box(-2, 23, 9, 4, 2, 2, 'w');
-    m.set(-1, 25, 10, 'p'); m.set(0, 25, 10, 'p');
-    m.box(-4, 27, 9, 2, 2, 1, 'k');
-    m.box(2, 27, 9, 2, 2, 1, 'k');
-    // tail curling round the base
-    m.box(-2, 2, -14, 4, 3, 6, 'd');
-    m.box(-2, 2, -16, 4, 3, 3, 'd');
-    m.box(-2, 5, -17, 4, 3, 2, 'd');
+    // windowsill slab
+    m.box(-12, 0, -12, 24, 3, 26, 's');
+    // tin tray with a raised rim
+    m.box(-10, 3, -10, 20, 1, 22, 't');
+    m.box(-10, 4, -10, 20, 1, 22, 't', true);
+    // body: heavy block, widest low down
+    m.ellipsoid(0, 10, -1, 8, 7, 8, 'f');
+    // haunches either side, sitting on the tray
+    m.ellipsoid(-6, 8, -2, 4, 4.5, 6, 'd');
+    m.ellipsoid(6, 8, -2, 4, 4.5, 6, 'd');
+    // chest narrows up
+    m.ellipsoid(0, 16, 1, 5, 6, 5, 'f');
+    m.ellipsoid(0, 13, 4, 4, 6, 3, 'w');
+    // front legs and paws
+    m.box(-4, 4, 5, 3, 8, 3, 'l');
+    m.box(1, 4, 5, 3, 8, 3, 'l');
+    m.box(-4, 4, 7, 3, 2, 3, 'w');
+    m.box(1, 4, 7, 3, 2, 3, 'w');
+    // neck and head
+    m.box(-3, 19, 0, 6, 3, 5, 'f');
+    m.ellipsoid(0, 25, 2, 7, 5.5, 6, 'f');
+    // folded ears: flat wedges angled out
+    m.box(-7, 28, 0, 4, 2, 3, 'd');
+    m.box(3, 28, 0, 4, 2, 3, 'd');
+    m.set(-6, 27, 1, 'p'); m.set(5, 27, 1, 'p');
+    // face
+    m.box(-2, 22, 7, 4, 2, 1, 'w');
+    m.set(-1, 24, 8, 'p'); m.set(0, 24, 8, 'p');
+    m.box(-4, 25, 7, 2, 2, 1, 'k');
+    m.box(2, 25, 7, 2, 2, 1, 'k');
+    // sitting tail wrapped round the right side to the front
+    m.box(6, 4, -10, 3, 3, 12, 'd');
+    m.box(6, 4, 1, 3, 3, 3, 'd');
+    m.box(8, 4, 3, 3, 3, 7, 'd');
+    m.set(9, 7, 9, 'w');
     // spots
-    m.set(0, 18, -3, 'd'); m.set(0, 14, -7, 'd'); m.set(0, 21, -2, 'd'); m.set(-5, 12, -2, 'd');
-    m.set(5, 12, -2, 'd'); m.set(0, 11, -9, 'd');
-    // break symmetry: head tilt-ish ear
-    m.set(4, 34, 2, 'f');
+    m.set(0, 16, -4, 'd'); m.set(-3, 12, -8, 'd'); m.set(3, 14, -8, 'd'); m.set(0, 20, -2, 'd');
+    // break symmetry: one ear a bit higher
+    m.set(5, 30, 1, 'd');
   }
 });
 </script>
